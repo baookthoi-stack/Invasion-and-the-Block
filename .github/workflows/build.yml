@@ -1,0 +1,32 @@
+name: Build Invasion and the Block
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Static checks
+        run: |
+          python -m unittest discover -s tests/static -p 'test_*.py' -v
+          python tools/validate_project.py
+      - name: Install Rojo 7.8.1
+        run: |
+          curl -sSL https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip -o rojo.zip
+          unzip -o rojo.zip -d /usr/local/bin
+          chmod +x /usr/local/bin/rojo
+          rojo --version
+      - name: Build rbxlx
+        run: rojo build default.project.json -o Invasion_and_the_Block_v0.1.rbxlx
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Invasion-and-the-Block-v0.1
+          path: Invasion_and_the_Block_v0.1.rbxlx
