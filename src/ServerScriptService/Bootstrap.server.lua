@@ -452,7 +452,7 @@ local function spawnPillager(isBrute)
         return p
     end
 
-    local skin = Color3.fromRGB(134, 142, 136)
+    local skin = Color3.fromRGB(148, 156, 150)
     local skinDark = Color3.fromRGB(108, 114, 110)
     local tunic = isBrute and Color3.fromRGB(88, 32, 34) or Color3.fromRGB(64, 68, 78)
     local trim = isBrute and Color3.fromRGB(218, 178, 68) or Color3.fromRGB(98, 102, 112)
@@ -460,8 +460,8 @@ local function spawnPillager(isBrute)
     local wood = Color3.fromRGB(102, 66, 36)
     local iron = isBrute and Color3.fromRGB(72, 76, 84) or Color3.fromRGB(186, 194, 204)
 
-    local torso = addP("Torso", Vector3.new(2.2, 2.6, 1.35), CFrame.new(0, 0, 0), tunic, Enum.Material.Fabric)
-    addP("Belt", Vector3.new(2.3, 0.4, 1.45), CFrame.new(0, -0.85, 0), Color3.fromRGB(62, 42, 28), Enum.Material.Leather, true)
+    local torso = addP("Torso", Vector3.new(2.2, 2.6, 1.35), CFrame.new(0, 0, 0), tunic, Enum.Material.SmoothPlastic)
+    addP("Belt", Vector3.new(2.3, 0.4, 1.45), CFrame.new(0, -0.85, 0), Color3.fromRGB(62, 42, 28), Enum.Material.SmoothPlastic, true)
     addP("ChestStrap", Vector3.new(2.28, 0.45, 1.42), CFrame.new(0, 0.72, 0), trim, Enum.Material.Metal, true)
     if isBrute then
         addP("ShoulderL", Vector3.new(0.95, 0.85, 1.48), CFrame.new(-1.45, 0.95, 0), trim, Enum.Material.Metal, true)
@@ -470,7 +470,9 @@ local function spawnPillager(isBrute)
 
     local head = addP("Head", Vector3.new(1.9, 2.15, 1.9), CFrame.new(0, 2.4, 0), skin, Enum.Material.SmoothPlastic)
     addP("Nose", Vector3.new(0.52, 0.92, 0.65), CFrame.new(0, 2.02, -1.16), skinDark, Enum.Material.SmoothPlastic, true)
-    addP("Brow", Vector3.new(1.48, 0.25, 0.16), CFrame.new(0, 2.75, -0.98), Color3.fromRGB(48, 48, 52), Enum.Material.SmoothPlastic, true)
+    addP("BrowL", Vector3.new(0.68, 0.24, 0.16), CFrame.new(-0.44, 2.78, -0.98), Color3.fromRGB(40, 42, 46), Enum.Material.SmoothPlastic, true)
+    addP("BrowR", Vector3.new(0.68, 0.24, 0.16), CFrame.new(0.44, 2.78, -0.98), Color3.fromRGB(40, 42, 46), Enum.Material.SmoothPlastic, true)
+    addP("CoatTrim", Vector3.new(2.26, 0.32, 1.44), CFrame.new(0, -1.16, 0), trim, Enum.Material.SmoothPlastic, true)
     addP("EyeL", Vector3.new(0.4, 0.26, 0.14), CFrame.new(-0.46, 2.46, -0.97), Color3.fromRGB(255, 58, 58), Enum.Material.Neon, true)
     addP("EyeR", Vector3.new(0.4, 0.26, 0.14), CFrame.new(0.46, 2.46, -0.97), Color3.fromRGB(255, 58, 58), Enum.Material.Neon, true)
     if isBrute then
@@ -481,10 +483,10 @@ local function spawnPillager(isBrute)
         addP("Hair", Vector3.new(2.0, 0.42, 2.0), CFrame.new(0, 3.32, 0), Color3.fromRGB(54, 48, 44), Enum.Material.SmoothPlastic, true)
     end
 
-    addP("LegL", Vector3.new(0.95, 2.2, 1.0), CFrame.new(-0.55, -2.35, 0), pants, Enum.Material.Fabric)
-    addP("LegR", Vector3.new(0.95, 2.2, 1.0), CFrame.new(0.55, -2.35, 0), pants, Enum.Material.Fabric)
-    addP("ArmL", Vector3.new(0.85, 2.25, 0.9), CFrame.new(-1.55, 0.15, 0), tunic, Enum.Material.Fabric)
-    addP("ArmR", Vector3.new(0.85, 2.25, 0.9), CFrame.new(1.55, 0.15, -0.35), tunic, Enum.Material.Fabric)
+    addP("LegL", Vector3.new(0.95, 2.2, 1.0), CFrame.new(-0.55, -2.35, 0), pants, Enum.Material.SmoothPlastic)
+    addP("LegR", Vector3.new(0.95, 2.2, 1.0), CFrame.new(0.55, -2.35, 0), pants, Enum.Material.SmoothPlastic)
+    addP("ArmL", Vector3.new(0.85, 2.25, 0.9), CFrame.new(-1.55, 0.15, 0), tunic, Enum.Material.SmoothPlastic)
+    addP("ArmR", Vector3.new(0.85, 2.25, 0.9), CFrame.new(1.55, 0.15, -0.35), tunic, Enum.Material.SmoothPlastic)
     addP("AxeHandle", Vector3.new(0.28, 2.4, 0.28), CFrame.new(1.55, 0.35, -1.45), wood, Enum.Material.Wood, true)
     addP("AxeBlade", Vector3.new(0.28, 1.15, 1.25), CFrame.new(1.55, 1.1, -1.95), iron, Enum.Material.Metal, true)
 
@@ -765,4 +767,4 @@ task.spawn(function()
     end
 end)
 
-print("[Invasion and the Block] v0.5 initialized.")
+print("[Invasion and the Block] v0.6 initialized.")

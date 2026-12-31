@@ -73,5 +73,14 @@ class ContractTests(unittest.TestCase):
         self.assertIn("VillageWell", wb)
         self.assertIn("IAB_ChestTier", boot)
 
+
+    def test_v06_voxel_and_transparent_ui(self):
+        ui = read_rel("src/StarterGui/MainUI.client.lua")
+        wb = read_rel("src/ServerScriptService/World/WorldBuilder.lua")
+        self.assertIn("b.BackgroundTransparency = 0.42", ui)
+        self.assertIn("drawer.BackgroundTransparency = 0.36", ui)
+        self.assertIn("VoxelPetal", wb)
+        self.assertIn("Apron", wb)
+
 if __name__ == "__main__":
     unittest.main()

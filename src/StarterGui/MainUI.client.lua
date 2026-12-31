@@ -16,7 +16,8 @@ local function border(inst)
     inst.BorderSizePixel = 0
     local s = Instance.new("UIStroke")
     s.Thickness = 2
-    s.Color = Color3.fromRGB(165, 168, 172)
+    s.Color = Color3.fromRGB(230, 236, 245)
+    s.Transparency = 0.42
     s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
     s.Parent = inst
 end
@@ -24,7 +25,7 @@ end
 local function makeBtn(parent, text, size, pos, bg, ts)
     local b = Instance.new("TextButton")
     b.Size = size; b.Position = pos
-    b.BackgroundColor3 = bg; b.TextColor3 = Color3.new(1, 1, 1)
+    b.BackgroundColor3 = bg; b.BackgroundTransparency = 0.42; b.TextColor3 = Color3.new(1, 1, 1); b.TextStrokeTransparency = 0.45
     b.Font = Enum.Font.Code; b.TextSize = ts or 11; b.Text = text
     b.Modal = false
     b.Parent = parent
@@ -37,7 +38,7 @@ local hud = Instance.new("Frame")
 hud.Size = UDim2.new(0, 290, 0, 68)
 hud.Position = UDim2.new(0, 10, 0, 8)
 hud.BackgroundColor3 = Color3.fromRGB(55, 55, 58)
-hud.BackgroundTransparency = 0.12
+hud.BackgroundTransparency = 0.48
 hud.Parent = gui
 border(hud)
 
@@ -49,14 +50,15 @@ hudText.Font = Enum.Font.Code
 hudText.TextSize = 11
 hudText.TextXAlignment = Enum.TextXAlignment.Left
 hudText.TextColor3 = Color3.fromRGB(255, 232, 155)
-hudText.Text = "Invasion & The Block v0.5\nĐang tải..."
+hudText.Text = "Invasion & The Block v0.6\nĐang tải..."
 hudText.Parent = hud
 
 -- Toast
 local toast = Instance.new("TextLabel")
 toast.Size = UDim2.new(0, 320, 0, 30)
 toast.Position = UDim2.new(0.5, -160, 1, -96)
-toast.BackgroundColor3 = Color3.fromRGB(48, 48, 52)
+toast.BackgroundColor3 = Color3.fromRGB(28, 32, 38)
+toast.BackgroundTransparency = 0.42
 toast.TextColor3 = Color3.fromRGB(150, 255, 175)
 toast.Font = Enum.Font.Code; toast.TextSize = 12
 toast.Visible = false; toast.Parent = gui
@@ -86,7 +88,8 @@ end)
 local drawer = Instance.new("Frame")
 drawer.Size = UDim2.new(0, 300, 0, 210)
 drawer.Position = UDim2.new(0.5, -150, 0.5, -105)
-drawer.BackgroundColor3 = Color3.fromRGB(52, 52, 56)
+drawer.BackgroundColor3 = Color3.fromRGB(28, 32, 38)
+drawer.BackgroundTransparency = 0.36
 drawer.Visible = false; drawer.Parent = gui
 border(drawer)
 local dTitle = Instance.new("TextLabel")
@@ -99,7 +102,7 @@ local closeBtn = makeBtn(drawer, "X", UDim2.new(0, 28, 0, 24), UDim2.new(1, -34,
 for i, r in ipairs(GameConfig.Recipes) do
     local row = Instance.new("Frame")
     row.Size = UDim2.new(1, -16, 0, 36); row.Position = UDim2.new(0, 8, 0, 36 + (i - 1) * 42)
-    row.BackgroundColor3 = Color3.fromRGB(72, 72, 76); row.Parent = drawer; border(row)
+    row.BackgroundColor3 = Color3.fromRGB(54, 58, 66); row.BackgroundTransparency = 0.45; row.Parent = drawer; border(row)
     local lbl = Instance.new("TextLabel")
     lbl.Size = UDim2.new(0.7, -8, 1, 0); lbl.Position = UDim2.new(0, 8, 0, 0)
     lbl.BackgroundTransparency = 1; lbl.Font = Enum.Font.Code; lbl.TextSize = 10
