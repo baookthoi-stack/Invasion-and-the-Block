@@ -26,6 +26,7 @@ local function makeBtn(parent, text, size, pos, bg, ts)
     b.Size = size; b.Position = pos
     b.BackgroundColor3 = bg; b.TextColor3 = Color3.new(1, 1, 1)
     b.Font = Enum.Font.Code; b.TextSize = ts or 11; b.Text = text
+    b.Modal = false
     b.Parent = parent
     border(b)
     return b
@@ -48,7 +49,7 @@ hudText.Font = Enum.Font.Code
 hudText.TextSize = 11
 hudText.TextXAlignment = Enum.TextXAlignment.Left
 hudText.TextColor3 = Color3.fromRGB(255, 232, 155)
-hudText.Text = "Invasion & The Block v0.1\nĐang tải..."
+hudText.Text = "Invasion & The Block v0.5\nĐang tải..."
 hudText.Parent = hud
 
 -- Toast
@@ -62,27 +63,26 @@ toast.Visible = false; toast.Parent = gui
 border(toast)
 
 local tSeq = 0
-remotes.Notify.OnClientEvent:Connect(function(msg, isErr)
+local function showToast(msg, isErr)
     tSeq += 1; local my = tSeq
     toast.Text = tostring(msg)
     toast.TextColor3 = isErr and Color3.fromRGB(255, 125, 125) or Color3.fromRGB(150, 255, 175)
     toast.Visible = true
     task.delay(2.6, function() if tSeq == my then toast.Visible = false end end)
-end)
+end
+remotes.Notify.OnClientEvent:Connect(showToast)
 
--- Right buttons: Rèn + Góc 1/3
+-- Right buttons (Modal = false so PC first-person mouse lock works!)
 local craftBtn = makeBtn(gui, "Rèn", UDim2.new(0, 74, 0, 32), UDim2.new(1, -84, 0, 8), Color3.fromRGB(178, 102, 46), 12)
-craftBtn.Modal = true
 local camBtn = makeBtn(gui, "Góc 1/3", UDim2.new(0, 74, 0, 30), UDim2.new(1, -84, 0, 46), Color3.fromRGB(92, 96, 102), 10)
-camBtn.Modal = true
-camBtn.MouseButton1Click:Connect(function()
+camBtn.Activated:Connect(function()
     if _G.IAB_ToggleCam then
         local fp = _G.IAB_ToggleCam()
         camBtn.Text = fp and "Góc 1/3" or "Góc 3/1"
     end
 end)
 
--- Craft drawer
+-- Craft drawer (only closeBtn sets Modal = true while drawer is open)
 local drawer = Instance.new("Frame")
 drawer.Size = UDim2.new(0, 300, 0, 210)
 drawer.Position = UDim2.new(0.5, -150, 0.5, -105)
@@ -95,7 +95,6 @@ dTitle.BackgroundTransparency = 1; dTitle.Font = Enum.Font.Code; dTitle.TextSize
 dTitle.TextColor3 = Color3.fromRGB(255, 224, 130); dTitle.TextXAlignment = Enum.TextXAlignment.Left
 dTitle.Text = "Chế tạo (Rèn)"; dTitle.Parent = drawer
 local closeBtn = makeBtn(drawer, "X", UDim2.new(0, 28, 0, 24), UDim2.new(1, -34, 0, 6), Color3.fromRGB(180, 62, 62), 12)
-closeBtn.Modal = true
 
 for i, r in ipairs(GameConfig.Recipes) do
     local row = Instance.new("Frame")
@@ -108,18 +107,18 @@ for i, r in ipairs(GameConfig.Recipes) do
     lbl.Text = string.format("%s (%d Gỗ, %d Đá, %d Sắt)", r.Name, r.CostWood, r.CostStone, r.CostIron)
     lbl.Parent = row
     local cb = makeBtn(row, "Tạo", UDim2.new(0.24, 0, 0, 26), UDim2.new(0.73, 0, 0.5, -13), Color3.fromRGB(198, 118, 42), 11)
-    cb.Modal = true
-    cb.MouseButton1Click:Connect(function() remotes.RequestCraft:FireServer(r.Id) end)
+    cb.Activated:Connect(function() remotes.RequestCraft:FireServer(r.Id) end)
 end
 
-craftBtn.MouseButton1Click:Connect(function()
-    drawer.Visible = not drawer.Visible
-    if _G.IAB_SetMenuOpen then _G.IAB_SetMenuOpen(drawer.Visible) end
-end)
-closeBtn.MouseButton1Click:Connect(function()
-    drawer.Visible = false
-    if _G.IAB_SetMenuOpen then _G.IAB_SetMenuOpen(false) end
-end)
+local function setDrawerOpen(open)
+    drawer.Visible = open
+    closeBtn.Modal = open
+    if _G.IAB_SetMenuOpen then _G.IAB_SetMenuOpen(open) end
+end
+_G.IAB_ToggleCraft = function() setDrawerOpen(not drawer.Visible) end
+_G.IAB_UpdateCamLabel = function(fp) camBtn.Text = fp and "Góc 1/3" or "Góc 3/1" end
+craftBtn.Activated:Connect(function() setDrawerOpen(not drawer.Visible) end)
+closeBtn.Activated:Connect(function() setDrawerOpen(false) end)
 
 -- Bottom Hotbar
 local bar = Instance.new("Frame")
@@ -138,7 +137,7 @@ local fuelBtn = makeBtn(bar, "+Củi", UDim2.new(0, 50, 0, 38), UDim2.new(), Col
 local eatBtn = makeBtn(bar, "Ăn", UDim2.new(0, 44, 0, 38), UDim2.new(), Color3.fromRGB(186, 98, 128), 11)
 local wallBtn = makeBtn(bar, "Tường", UDim2.new(0, 54, 0, 38), UDim2.new(), Color3.fromRGB(118, 92, 62), 10)
 
-gatherBtn.MouseButton1Click:Connect(function()
+local function doGather()
     if _G.IAB_Swing then _G.IAB_Swing() end
     local char = player.Character
     local root = char and char:FindFirstChild("HumanoidRootPart")
@@ -152,15 +151,17 @@ gatherBtn.MouseButton1Click:Connect(function()
             if d < bestD then best = ch; bestD = d end
         end
     end
-    if best then remotes.RequestGather:FireServer(best) end
-end)
-atkBtn.MouseButton1Click:Connect(function()
+    if best then remotes.RequestGather:FireServer(best) else showToast("Không có cây/đá ở gần!", true) end
+end
+_G.IAB_DoGather = doGather
+gatherBtn.Activated:Connect(doGather)
+atkBtn.Activated:Connect(function()
     if _G.IAB_Swing then _G.IAB_Swing() end
     remotes.RequestAttack:FireServer()
 end)
-fuelBtn.MouseButton1Click:Connect(function() remotes.RequestFuel:FireServer() end)
-eatBtn.MouseButton1Click:Connect(function() remotes.RequestEat:FireServer() end)
-wallBtn.MouseButton1Click:Connect(function() remotes.RequestPlaceWall:FireServer() end)
+fuelBtn.Activated:Connect(function() remotes.RequestFuel:FireServer() end)
+eatBtn.Activated:Connect(function() remotes.RequestEat:FireServer() end)
+wallBtn.Activated:Connect(function() remotes.RequestPlaceWall:FireServer() end)
 
 remotes.SyncState.OnClientEvent:Connect(function(st)
     local phase = st.IsNight and string.format("XÂM LƯỢC (%d)", st.EnemiesLeft or 0) or "BAN NGÀY"

@@ -24,9 +24,9 @@ jobs:
           chmod +x /usr/local/bin/rojo
           rojo --version
       - name: Build rbxlx
-        run: rojo build default.project.json -o Invasion_and_the_Block_v0.1.rbxlx
+        run: rojo build default.project.json -o Invasion_and_the_Block_v0.5.rbxlx
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Invasion-and-the-Block-v0.1
-          path: Invasion_and_the_Block_v0.1.rbxlx
+          name: Invasion-and-the-Block-v0.5
+          path: Invasion_and_the_Block_v0.5.rbxlx
